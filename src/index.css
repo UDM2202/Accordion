@@ -1,0 +1,123 @@
+/* base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root{
+  --bg: #242424;
+  --panel: #2e2e2e;
+  --panel-2: #3a3a3a;
+  --text: #f5f7fa;
+  --muted: #b8c0cc;
+  --accent: #6ee7ff;
+  --border: rgba(255,255,255,0.12);
+  --ring: 0 0 0 2px rgba(110,231,255,0.35), 0 0 24px rgba(110,231,255,0.25);
+  --shadow: 0 16px 40px rgba(0,0,0,0.35);
+}
+
+body {
+  background: radial-gradient(900px 500px at 15% -10%, #2a2f33 0%, transparent 60%),
+              radial-gradient(900px 500px at 110% 110%, #1d2329 0%, transparent 60%),
+              var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* container */
+.container {
+  width: min(820px, 92vw);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+/* each card */
+.accordion-card {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+.accordion-card:last-child { border-bottom: 0; }
+
+/* header row */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 22px;
+  cursor: pointer;
+  user-select: none;
+}
+.header:hover { background: rgba(255,255,255,0.04); }
+
+/* title + subtitle area if needed */
+.card-title {
+  display: grid;
+  gap: 4px;
+}
+.card-title h3 {
+  font-size: 1.05rem;
+  letter-spacing: .2px;
+}
+.card-title .sub {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* icon caret */
+.icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+.header:hover .icon { background: rgba(110,231,255,0.08); border-color: rgba(110,231,255,0.45); }
+
+/* open state rotates the caret */
+.accordion-card[open] .icon { transform: rotate(180deg); }
+
+/* panel (content) with animated height */
+.panel {
+  overflow: hidden;
+  max-height: 420px;
+  transition: max-height 280ms ease, opacity 220ms ease, padding 220ms ease;
+  opacity: 0;
+  padding: 0 22px;
+}
+.accordion-card[open] .panel {
+  max-height: 420px;       /* large enough to fit most content */
+  opacity: 1;
+  padding: 12px 22px 22px;
+}
+
+/* paragraph style inside panel */
+p.card-info {
+  width: auto;         /* let it be responsive */
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 6px;
+  padding: 2rem;
+}
+
+/* focus-visible for keyboard */
+.header:focus-visible,
+.header:has(button:focus-visible) {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* small motion safety */
+@media (prefers-reduced-motion: reduce){
+  .panel { transition: none; }
+  .icon { transition: none; }
+}
